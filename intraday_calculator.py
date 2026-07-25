@@ -23,6 +23,7 @@ class IntradayCalculator(tk.Tk):
         self.stop_price = tk.StringVar(value="0")
         self.actual_stop_pct = tk.StringVar(value="0")
         self.target_price = tk.StringVar(value="0")
+        self.total_invested = tk.StringVar(value="0")
         self.risk_amount_used = tk.StringVar(value="0")
         self.loss_amount = tk.StringVar(value="0")
         self.gain_amount = tk.StringVar(value="0")
@@ -94,10 +95,11 @@ class IntradayCalculator(tk.Tk):
         self.add_result_row(result_frame, "Stop loss price:", self.stop_price, 0)
         self.add_result_row(result_frame, "Stop loss %:", self.actual_stop_pct, 1)
         self.add_result_row(result_frame, "Target price:", self.target_price, 2)
-        self.add_result_row(result_frame, "Risk amount used:", self.risk_amount_used, 3)
-        self.add_result_row(result_frame, "Loss if stop reached:", self.loss_amount, 4)
-        self.add_result_row(result_frame, "Profit if target reached:", self.gain_amount, 5)
-        self.add_result_row(result_frame, "Risk / Reward:", self.risk_reward, 6)
+        self.add_result_row(result_frame, "Total invested:", self.total_invested, 3)
+        self.add_result_row(result_frame, "Risk amount used:", self.risk_amount_used, 4)
+        self.add_result_row(result_frame, "Loss if stop reached:", self.loss_amount, 5)
+        self.add_result_row(result_frame, "Profit if target reached:", self.gain_amount, 6)
+        self.add_result_row(result_frame, "Risk / Reward:", self.risk_reward, 7)
 
         def _on_frame_configure(event):
             canvas.configure(scrollregion=canvas.bbox("all"))
@@ -163,9 +165,12 @@ class IntradayCalculator(tk.Tk):
             actual_stop_pct = abs(entry - stop_price) / entry * 100 if entry != 0 else 0
             reward = gain / loss if loss > 0 else float('inf')
 
+            total_invested = entry * quantity
+
             self.stop_price.set(f"{stop_price:.2f}")
             self.actual_stop_pct.set(f"{actual_stop_pct:.2f}%")
             self.target_price.set(f"{target_price:.2f}")
+            self.total_invested.set(f"₹{total_invested:,.2f}")
             self.risk_amount_used.set(f"₹{risk_amount:,.2f}")
             self.loss_amount.set(f"₹{loss:,.2f}")
             self.gain_amount.set(f"₹{gain:,.2f}")
@@ -190,6 +195,7 @@ class IntradayCalculator(tk.Tk):
         self.stop_price.set("0")
         self.actual_stop_pct.set("0")
         self.target_price.set("0")
+        self.total_invested.set("0")
         self.risk_amount_used.set("0")
         self.loss_amount.set("0")
         self.gain_amount.set("0")
